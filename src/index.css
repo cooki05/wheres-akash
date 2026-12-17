@@ -33,3 +33,4 @@ body { @apply bg-ink text-white font-sans antialiased; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--color-surface-2); color: white; border-radius: 16px; }
 .leaflet-control-attribution { background: rgba(10,10,11,.7) !important; color: #8a8a93 !important; }
 .leaflet-control-attribution a { color: #c6ff00 !important; }
+.dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.3); }
