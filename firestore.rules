@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Where's Akash? security rules.
+// Visitors can only read public data. Only the admin account can write anything,
+// except creating a pending hangout request, which is validated field by field.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'ADMIN_EMAIL_PLACEHOLDER';
+    }
+
+    match /profile/{id}      { allow read: if true; allow write: if isAdmin(); }
+    match /categories/{id}   { allow read: if true; allow write: if isAdmin(); }
+    match /publicEvents/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /visited/{id}      { allow read: if true; allow write: if isAdmin(); }
+
+    // Full event details, including private events: admin only.
+    match /events/{id}       { allow read, write: if isAdmin(); }
+
+    // Trips: visitors see only trips marked public.
+    match /trips/{id} {
+      allow read: if resource.data.isPublic == true || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    // Google Calendar tokens and sync settings (step 3): admin only, never public.
+    match /private/{doc=**}  { allow read, write: if isAdmin(); }
+
+    match /hangoutRequests/{id} {
+      allow read, update, delete: if isAdmin();
+      allow create: if request.resource.data.keys().hasOnly(['date', 'name', 'contact', 'plans', 'status', 'createdAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.date is string && request.resource.data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 80
+        && request.resource.data.contact is string && request.resource.data.contact.size() >= 5 && request.resource.data.contact.size() <= 120
+        && request.resource.data.plans is string && request.resource.data.plans.size() >= 3 && request.resource.data.plans.size() <= 1000;
+    }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

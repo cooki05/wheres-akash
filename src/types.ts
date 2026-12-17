@@ -69,5 +69,7 @@ export interface Profile {
   tagline: string
   currentCity: string
   currentCountry: string
+  currentLat?: number
+  currentLng?: number
   bio?: string
 }

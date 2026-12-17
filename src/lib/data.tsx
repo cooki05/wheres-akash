@@ -1,7 +1,9 @@
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import type { CalendarEvent, Category, Profile, Trip, VisitedCity } from '../types'
 import { DEFAULT_CATEGORIES } from './categories'
+import { firebaseReady } from './firebase'
 import { sampleEvents, sampleProfile, sampleTrips, sampleVisited } from './sampleData'
+import { fetchPublic } from './store'
 import { toPublicEvents } from './visibility'
 
 export interface PublicData {
@@ -28,9 +30,35 @@ const sample: PublicData = {
 
 const DataContext = createContext<PublicData>(sample)
 
-/** Step 1 serves sample data. Step 2 swaps this for live Firestore reads. */
 export function DataProvider({ children }: { children: ReactNode }) {
-  return <DataContext.Provider value={sample}>{children}</DataContext.Provider>
+  const [data, setData] = useState<PublicData>(firebaseReady ? { ...sample, events: [], trips: [], visited: [], loading: true, usingSample: false } : sample)
+
+  useEffect(() => {
+    if (!firebaseReady) return
+    let cancelled = false
+    fetchPublic()
+      .then((d) => {
+        if (cancelled) return
+        const { nextDestination, ...profile } = d.profile ?? { ...sampleProfile, nextDestination: null }
+        setData({
+          profile,
+          nextDestination: nextDestination ?? null,
+          events: d.events,
+          trips: d.trips,
+          visited: d.visited,
+          categories: d.categories.length ? d.categories : DEFAULT_CATEGORIES,
+          loading: false,
+          usingSample: d.anySample,
+        })
+      })
+      .catch((err) => {
+        console.error('Could not load data', err)
+        if (!cancelled) setData((prev) => ({ ...prev, loading: false }))
+      })
+    return () => { cancelled = true }
+  }, [])
+
+  return <DataContext.Provider value={data}>{children}</DataContext.Provider>
 }
 
 export const usePublicData = () => useContext(DataContext)

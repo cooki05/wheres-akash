@@ -20,6 +20,8 @@ export const sampleProfile: Profile = {
   tagline: 'Your guess is as good as mine.',
   currentCity: 'New York',
   currentCountry: 'USA',
+  currentLat: 40.7128,
+  currentLng: -74.006,
   bio: 'Chasing bass drops, cheap flights and good company.',
 }
 

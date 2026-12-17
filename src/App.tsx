@@ -9,11 +9,18 @@ import Home from './pages/Home'
 const Calendar = lazy(() => import('./pages/Calendar'))
 const Trips = lazy(() => import('./pages/Trips'))
 const HangOut = lazy(() => import('./pages/HangOut'))
+const AdminApp = lazy(() => import('./admin/AdminApp'))
 
 function SampleBanner() {
   const { usingSample } = usePublicData()
-  if (!usingSample) return null
+  const { pathname } = useLocation()
+  if (!usingSample || pathname.startsWith('/admin')) return null
   return <div className="bg-lime px-4 py-1.5 text-center text-xs font-semibold text-ink pt-safe">Preview mode · showing sample events</div>
+}
+
+function Nav() {
+  const { pathname } = useLocation()
+  return pathname.startsWith('/admin') ? null : <BottomNav />
 }
 
 function NotFound() {
@@ -39,6 +46,7 @@ function AnimatedRoutes() {
           <Route path="/calendar" element={<Calendar />} />
           <Route path="/trips" element={<Trips />} />
           <Route path="/hang-out" element={<HangOut />} />
+          <Route path="/admin" element={<AdminApp />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
@@ -52,7 +60,7 @@ export default function App() {
       <BrowserRouter>
         <SampleBanner />
         <AnimatedRoutes />
-        <BottomNav />
+        <Nav />
       </BrowserRouter>
     </DataProvider>
   )

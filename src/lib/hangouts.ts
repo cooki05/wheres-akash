@@ -1,3 +1,6 @@
+import { firebaseReady } from './firebase'
+import { createRequest } from './requests'
+
 export interface HangoutRequest {
   date: string // yyyy-MM-dd
   name: string
@@ -10,11 +13,16 @@ export type SubmitResult = { ok: true } | { ok: false; error: string }
 /**
  * Sends a hangout request to the backend. Requests are only ever stored as "pending"
  * for the admin to review. They are never added to the calendar automatically.
- * Wired to the database in step 2; until then it reports that requests aren't open yet.
  */
 export async function submitHangoutRequest(req: HangoutRequest): Promise<SubmitResult> {
-  void req
-  return { ok: false, error: 'Requests open very soon. Text me in the meantime!' }
+  if (!firebaseReady) return { ok: false, error: 'Requests open very soon. Text me in the meantime!' }
+  try {
+    await createRequest(req)
+    return { ok: true }
+  } catch (err) {
+    console.error(err)
+    return { ok: false, error: 'Something went wrong sending that. Please try again.' }
+  }
 }
 
 /** Basic client-side validation. The database enforces the same limits. */

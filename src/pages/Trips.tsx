@@ -6,8 +6,6 @@ import { usePublicData } from '../lib/data'
 
 const TripMap = lazy(() => import('../components/TripMap'))
 
-const CITY_COORDS: Record<string, [number, number]> = { 'New York': [40.7128, -74.006] }
-
 export default function Trips() {
   const { trips, visited, profile } = usePublicData()
   const today = startOfDay(new Date())
@@ -16,7 +14,7 @@ export default function Trips() {
   return (
     <Page title="Trips" subtitle={`${upcoming.length} upcoming · ${visited.length} cities visited`}>
       <Suspense fallback={<div className="h-72 animate-pulse rounded-3xl bg-surface" />}>
-        <TripMap trips={upcoming} visited={visited} home={CITY_COORDS[profile.currentCity]} />
+        <TripMap trips={upcoming} visited={visited} home={profile.currentLat != null && profile.currentLng != null ? [profile.currentLat, profile.currentLng] : undefined} />
       </Suspense>
       <div className="mt-2 flex gap-4 text-xs text-muted">
         <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-lime" /> Upcoming</span>
