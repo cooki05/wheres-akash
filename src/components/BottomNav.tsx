@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { NavLink } from 'react-router-dom'
-import { CalendarIcon, HomeIcon, PlaneIcon, WaveIcon } from './Icons'
+import { useAdminAuth } from '../admin/useAdminAuth'
+import { CalendarIcon, GearIcon, HomeIcon, PlaneIcon, WaveIcon } from './Icons'
 
 const tabs = [
   { to: '/', label: 'Home', Icon: HomeIcon },
@@ -10,10 +11,12 @@ const tabs = [
 ]
 
 export function BottomNav() {
+  const { isAdmin } = useAdminAuth()
+  const items = isAdmin ? [...tabs, { to: '/admin', label: 'Admin', Icon: GearIcon }] : tabs
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-line/70 bg-ink/85 backdrop-blur-xl pb-safe">
       <ul className="mx-auto flex max-w-lg items-stretch justify-around px-2">
-        {tabs.map(({ to, label, Icon }) => (
+        {items.map(({ to, label, Icon }) => (
           <li key={to} className="flex-1">
             <NavLink to={to} end={to === '/'} className="relative flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium">
               {({ isActive }) => (

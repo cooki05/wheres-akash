@@ -18,11 +18,6 @@ function SampleBanner() {
   return <div className="bg-lime px-4 py-1.5 text-center text-xs font-semibold text-ink pt-safe">Preview mode · showing sample events</div>
 }
 
-function Nav() {
-  const { pathname } = useLocation()
-  return pathname.startsWith('/admin') ? null : <BottomNav />
-}
-
 function NotFound() {
   return (
     <Page>
@@ -60,7 +55,7 @@ export default function App() {
       <BrowserRouter>
         <SampleBanner />
         <AnimatedRoutes />
-        <Nav />
+        <BottomNav />
       </BrowserRouter>
     </DataProvider>
   )

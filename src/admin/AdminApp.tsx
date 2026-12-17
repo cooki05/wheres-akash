@@ -37,7 +37,7 @@ export default function AdminApp() {
   useEffect(() => { if (isAdmin) loadCats().catch(() => {}) }, [isAdmin])
 
   const shell = (children: React.ReactNode) => (
-    <main className="mx-auto min-h-screen max-w-lg px-4 pt-safe pb-16">
+    <main className="mx-auto min-h-screen max-w-lg px-4 pt-safe pb-28">
       <header className="flex items-center justify-between py-5">
         <Link to="/" className="font-display text-xl font-bold">Where’s Akash? <span className="text-lime">Admin</span></Link>
         {user && <button onClick={() => signOut()} className="text-sm text-muted">Sign out</button>}
