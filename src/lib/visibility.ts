@@ -1,0 +1,16 @@
+import type { CalendarEvent } from '../types'
+
+/**
+ * What a public visitor may see. Private events are dropped entirely.
+ * Busy Only events keep their time but lose every detail.
+ * (In production the database enforces the same rule; this is a second layer.)
+ */
+export function toPublicEvents(events: CalendarEvent[]): CalendarEvent[] {
+  return events
+    .filter((e) => e.visibility !== 'private')
+    .map((e) =>
+      e.visibility === 'busy'
+        ? { id: e.id, title: 'Busy', category: e.category, start: e.start, end: e.end, allDay: e.allDay, visibility: 'busy', recurrence: e.recurrence }
+        : e,
+    )
+}
