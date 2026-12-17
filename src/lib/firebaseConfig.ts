@@ -4,12 +4,12 @@
  * Paste the firebaseConfig from Firebase console > Project settings > Your apps.
  */
 export const firebaseConfig = {
-  apiKey: '',
+  apiKey: 'AIzaSyAxrJb-4MxZIJQjp2v6zrsuvIV2LaVoCmU',
   authDomain: 'wheres-akash.firebaseapp.com',
   projectId: 'wheres-akash',
   storageBucket: 'wheres-akash.firebasestorage.app',
-  messagingSenderId: '',
-  appId: '',
+  messagingSenderId: '678636401440',
+  appId: '1:678636401440:web:be9542f4228602384b1d45',
 }
 
 /** The only Google accounts allowed into the admin dashboard. Must match firestore.rules. */
