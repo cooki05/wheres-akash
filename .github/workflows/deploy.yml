@@ -51,7 +51,7 @@ jobs:
       - name: Deploy Firestore security rules
         env:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
-        run: npx --yes firebase-tools@latest deploy --only firestore --project wheres-akash --non-interactive
+        run: npx --yes firebase-tools@latest deploy --only firestore:rules --project wheres-akash --non-interactive
       - name: Remove key
         if: always()
         run: rm -f "$RUNNER_TEMP/sa.json"
