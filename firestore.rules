@@ -1,7 +1,7 @@
 rules_version = '2';
 
 // Where's Akash? security rules.
-// Visitors can only read public data. Only the admin account can write anything,
+// Visitors can only read public data. Only the admin accounts can write anything,
 // except creating a pending hangout request, which is validated field by field.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -9,7 +9,7 @@ service cloud.firestore {
     function isAdmin() {
       return request.auth != null
         && request.auth.token.email_verified == true
-        && request.auth.token.email == 'ADMIN_EMAIL_PLACEHOLDER';
+        && request.auth.token.email in ['arana466@gmail.com', 'cookandrew05@gmail.com'];
     }
 
     match /profile/{id}      { allow read: if true; allow write: if isAdmin(); }

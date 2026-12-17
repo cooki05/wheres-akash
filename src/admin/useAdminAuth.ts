@@ -1,7 +1,7 @@
 import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
 import { useEffect, useState } from 'react'
 import { auth } from '../lib/firebase'
-import { ADMIN_EMAIL } from '../lib/firebaseConfig'
+import { ADMIN_EMAILS } from '../lib/firebaseConfig'
 
 export function useAdminAuth() {
   const [user, setUser] = useState<User | null>(null)
@@ -10,7 +10,7 @@ export function useAdminAuth() {
     if (!auth) return
     return onAuthStateChanged(auth, (u) => { setUser(u); setReady(true) })
   }, [])
-  const isAdmin = !!user && user.emailVerified && user.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()
+  const isAdmin = !!user && user.emailVerified && ADMIN_EMAILS.includes(user.email?.toLowerCase() ?? '')
   return {
     user,
     ready,

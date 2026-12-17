@@ -12,5 +12,5 @@ export const firebaseConfig = {
   appId: '',
 }
 
-/** The only Google account allowed into the admin dashboard. Must match firestore.rules. */
-export const ADMIN_EMAIL = ''
+/** The only Google accounts allowed into the admin dashboard. Must match firestore.rules. */
+export const ADMIN_EMAILS = ['arana466@gmail.com', 'cookandrew05@gmail.com']
