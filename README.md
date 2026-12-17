@@ -1,6 +1,6 @@
 # Where's Akash?
 
-_Catch me if you can._ A personal calendar, travel tracker and hangout-request app.
+_Your guess is as good as mine._ A personal calendar, travel tracker and hangout-request app.
 
 - **Stack:** React, TypeScript, Tailwind CSS, Vite. Firebase Hosting (Firestore + Firebase Auth coming in step 2).
 - **Temp URL:** https://wheres-akash.web.app

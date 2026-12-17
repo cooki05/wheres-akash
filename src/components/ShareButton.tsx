@@ -4,7 +4,7 @@ import { ShareIcon } from './Icons'
 export function ShareButton({ className = 'btn-lime w-full' }: { className?: string }) {
   const [copied, setCopied] = useState(false)
   const share = async () => {
-    const data = { title: "Where's Akash?", text: 'Catch me if you can. Here’s where I’ll be:', url: window.location.origin }
+    const data = { title: "Where's Akash?", text: 'Your guess is as good as mine. Here’s where I’ll be:', url: window.location.origin }
     try {
       if (navigator.share) return await navigator.share(data)
       await navigator.clipboard.writeText(data.url)

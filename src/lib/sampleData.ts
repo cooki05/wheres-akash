@@ -17,7 +17,7 @@ const sat = Math.round((nextSaturday(today).getTime() - today.getTime()) / 86400
 
 export const sampleProfile: Profile = {
   name: 'Akash',
-  tagline: 'Catch me if you can.',
+  tagline: 'Your guess is as good as mine.',
   currentCity: 'New York',
   currentCountry: 'USA',
   bio: 'Chasing bass drops, cheap flights and good company.',
