@@ -26,8 +26,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // Google Calendar tokens and sync settings (step 3): admin only, never public.
+    // Google Calendar sync settings and status: admin only, never public.
     match /private/{doc=**}  { allow read, write: if isAdmin(); }
+
+    // serverOnly/* holds the encrypted Google refresh token and OAuth state.
+    // No browser can read or write it, not even the admin; only Cloud Functions (Admin SDK) can.
+    match /serverOnly/{doc=**} { allow read, write: if false; }
 
     match /hangoutRequests/{id} {
       allow read, update, delete: if isAdmin();
