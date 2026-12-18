@@ -2,8 +2,9 @@
 
 _Your guess is as good as mine._ A personal calendar, travel tracker and hangout-request app.
 
-- **Stack:** React, TypeScript, Tailwind CSS, Vite. Firebase Hosting (Firestore + Firebase Auth coming in step 2).
-- **Temp URL:** https://wheres-akash.web.app
+- **Live:** https://wheresakash.com (admin at `/admin`)
+- **Stack:** React, TypeScript, Tailwind CSS, Vite, Firebase Hosting, Firestore and Firebase Auth (Google sign-in).
+- **Full setup, deployment and launch guide:** [docs/SETUP.md](docs/SETUP.md)
 - **Deploys:** push to `main` deploys live via GitHub Actions (`.github/workflows/deploy.yml`). Pull requests get a 7-day preview link.
 
 ## Run locally
@@ -22,8 +23,7 @@ firebase deploy --only hosting --project wheres-akash
 
 ## Sample data
 
-All sample content lives in `src/lib/sampleData.ts` and is marked as such in the app with a "Preview mode" banner.
-Full setup, data and launch instructions are added as the remaining steps land.
+Add or remove sample events from **Admin > Settings > Sample data**. See [docs/SETUP.md](docs/SETUP.md#3-sample-data).
 
 ## Google Calendar sync
 
