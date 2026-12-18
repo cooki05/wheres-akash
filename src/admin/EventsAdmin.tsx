@@ -51,7 +51,7 @@ export default function EventsAdmin({ categories, prefill, onPrefillUsed }: { ca
               <button key={e.id} onClick={() => setEditing(e)} className="flex w-full items-center gap-3 rounded-2xl bg-surface-2 p-3 text-left">
                 <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-lg" style={{ background: `${e.visibility === 'busy' ? BUSY_COLOR : c?.color}22` }}>{c?.emoji}</div>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate font-semibold">{e.title}{e.sample && <span className="ml-2 rounded bg-lime/15 px-1.5 text-[10px] font-bold text-lime">SAMPLE</span>}</div>
+                  <div className="truncate font-semibold">{e.title}{e.sample && <span className="ml-2 rounded bg-lime/15 px-1.5 text-[10px] font-bold text-lime">SAMPLE</span>}{e.source && <span className="ml-2 rounded bg-line px-1.5 text-[10px] font-bold text-muted">GOOGLE</span>}</div>
                   <div className="truncate text-sm text-muted">
                     {e.allDay ? format(parseISO(e.start), 'MMM d') + (e.end !== e.start ? ` – ${format(parseISO(e.end), 'MMM d')}` : '') : format(parseISO(e.start), 'MMM d, h:mm a')}
                     {e.recurrence ? ` · repeats ${e.recurrence.freq}` : ''}
@@ -99,13 +99,21 @@ function EventForm({ initial, categories, onClose, onSaved }: { initial: Calenda
     onSaved()
   }
 
+  const synced = !!e.source
   const rec = e.recurrence
   const setRec = (r: Recurrence | undefined) => set({ recurrence: r })
 
   return (
     <Sheet title={e.id ? 'Edit event' : 'New event'} onClose={onClose}>
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Title"><input className="input" value={e.title} onChange={(x) => set({ title: x.target.value })} autoFocus /></Field>
+        {synced && (
+          <p className="rounded-xl bg-surface-2 px-3 py-2 text-sm text-muted">
+            📅 From Google Calendar{e.source?.calendarName ? ` (${e.source.calendarName})` : ''}. Title, time and details follow Google; you choose the category and who can see it.
+          </p>
+        )}
+        <fieldset disabled={synced} className="contents">
+        <Field label="Title"><input className="input" value={e.title} onChange={(x) => set({ title: x.target.value })} autoFocus={!synced} /></Field>
+        </fieldset>
         <Field label="Category">
           <div className="grid grid-cols-2 gap-2">
             {categories.map((c) => (
@@ -121,6 +129,7 @@ function EventForm({ initial, categories, onClose, onSaved }: { initial: Calenda
         <p className="-mt-2 text-xs text-muted">
           {e.visibility === 'public' ? 'Visitors see all details.' : e.visibility === 'busy' ? 'Visitors see “Busy” at this time, with no details.' : 'Hidden from visitors completely.'}
         </p>
+        <fieldset disabled={synced} className={`space-y-4 ${synced ? 'opacity-60' : ''}`}>
         <Toggle label="All day" checked={e.allDay} onChange={setAllDay} />
         <div className="grid grid-cols-2 gap-3">
           {e.allDay ? (
@@ -150,9 +159,10 @@ function EventForm({ initial, categories, onClose, onSaved }: { initial: Calenda
         {rec && <Field label="Repeat until (optional)"><input type="date" className="input" value={rec.until ?? ''} onChange={(x) => setRec({ ...rec, until: x.target.value || undefined })} /></Field>}
         <Field label="Location (optional)"><input className="input" value={e.location ?? ''} onChange={(x) => set({ location: x.target.value || undefined })} /></Field>
         <Field label="Notes (optional)"><textarea className="input min-h-20" value={e.notes ?? ''} onChange={(x) => set({ notes: x.target.value || undefined })} /></Field>
+        </fieldset>
         {err && <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-300">{err}</p>}
         <div className="flex gap-3 pt-1">
-          {e.id && <button type="button" onClick={remove} className="btn-ghost text-red-300">Delete</button>}
+          {e.id && !synced && <button type="button" onClick={remove} className="btn-ghost text-red-300">Delete</button>}
           <button type="submit" disabled={busy} className="btn-lime flex-1">{busy ? 'Saving…' : 'Save'}</button>
         </div>
       </form>

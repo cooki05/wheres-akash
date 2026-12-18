@@ -33,6 +33,8 @@ export interface CalendarEvent {
   notes?: string
   visibility: Visibility
   recurrence?: Recurrence
+  /** Set on events that come from Google Calendar sync. Title, time, location and notes follow Google. */
+  source?: { kind: 'google'; calendarId: string; calendarName?: string; eventId: string }
 }
 
 /** A single dated occurrence of an event (recurring events expand into many). */
