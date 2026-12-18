@@ -61,6 +61,19 @@ export async function saveEvent(e: CalendarEvent, sample = false) {
   await batch.commit()
 }
 
+/** Rebuild every public calendar entry from the admin copy (e.g. after a visibility rule changes). */
+export async function republishAllEvents(): Promise<number> {
+  const d = must()
+  const snap = await getDocs(collection(d, 'events'))
+  for (const x of snap.docs) {
+    const { sample, updatedAt: _u, ...e } = x.data() as CalendarEvent & { sample?: boolean; updatedAt?: unknown }
+    const pub = toPublicEvents([{ ...e, id: x.id }])[0]
+    if (pub) await setDoc(doc(d, 'publicEvents', x.id), clean({ ...pub, sample: !!sample }))
+    else await deleteDoc(doc(d, 'publicEvents', x.id))
+  }
+  return snap.size
+}
+
 export async function deleteEvent(id: string) {
   const d = must()
   const batch = writeBatch(d)

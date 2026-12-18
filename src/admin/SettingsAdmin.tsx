@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DEFAULT_CATEGORIES } from '../lib/categories'
 import { sampleEvents, sampleTrips, sampleVisited } from '../lib/sampleData'
-import { listAll, removeSampleData, saveCategory, seedSampleData } from '../lib/store'
+import { listAll, removeSampleData, republishAllEvents, saveCategory, seedSampleData } from '../lib/store'
 import type { Category } from '../types'
 import GoogleCalendarAdmin from './GoogleCalendarAdmin'
 
@@ -41,6 +41,13 @@ export default function SettingsAdmin({ onCategoriesChanged }: { onCategoriesCha
     setMsg(`Removed ${n} sample items.`)
   }
 
+  const republish = async () => {
+    setWorking(true)
+    const n = await republishAllEvents()
+    setWorking(false)
+    setMsg(`Public calendar rebuilt from ${n} events.`)
+  }
+
   return (
     <div className="space-y-8">
       {msg && <p className="rounded-2xl bg-lime/10 px-4 py-3 text-sm text-lime">{msg}</p>}
@@ -60,6 +67,12 @@ export default function SettingsAdmin({ onCategoriesChanged }: { onCategoriesCha
       </section>
 
       <GoogleCalendarAdmin categories={cats} />
+
+      <section>
+        <h3 className="mb-1 font-display text-lg font-semibold">Public calendar</h3>
+        <p className="mb-3 text-sm text-muted">Rebuild what visitors see from your events. Use it once after an update changes what’s shared.</p>
+        <button className="btn-ghost w-full" disabled={working} onClick={republish}>Rebuild public calendar</button>
+      </section>
 
       <section>
         <h3 className="mb-1 font-display text-lg font-semibold">Sample data</h3>

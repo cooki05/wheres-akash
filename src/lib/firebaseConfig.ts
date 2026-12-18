@@ -12,5 +12,11 @@ export const firebaseConfig = {
   appId: '1:678636401440:web:be9542f4228602384b1d45',
 }
 
-/** The only Google accounts allowed into the admin dashboard. Must match firestore.rules. */
-export const ADMIN_EMAILS = ['arana466@gmail.com', 'cookandrew05@gmail.com']
+// Admin accounts are listed only in firestore.rules (server side), never in the site code.
+
+/**
+ * Firebase App Check (bot protection for the hang-out form and the database).
+ * Paste the reCAPTCHA Enterprise *site key* here to switch it on. Leave empty to keep it off.
+ * Site keys are public by design, like the config above.
+ */
+export const APP_CHECK_SITE_KEY = ''
