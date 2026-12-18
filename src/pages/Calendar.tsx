@@ -39,7 +39,7 @@ export default function Calendar() {
   }, [view, cursor])
 
   const occ = useMemo(
-    () => expandEvents(events, range.from, range.to).filter((o) => active.has(o.event.category)),
+    () => expandEvents(events, range.from, range.to).filter((o) => o.event.visibility === 'busy' || active.has(o.event.category)),
     [events, range, active],
   )
 
