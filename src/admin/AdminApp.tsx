@@ -59,7 +59,7 @@ export default function AdminApp() {
         {user ? (
           <button className="btn-ghost mt-6" onClick={() => signOut()}>Use a different account</button>
         ) : (
-          <button className="btn-lime mt-6" onClick={() => signIn()?.catch((e) => setError(e.message))}>Sign in with Google</button>
+          <button className="btn-lime mt-6" onClick={() => signIn().catch((e) => { console.error(e); setError(e.code === 'auth/unauthorized-domain' ? `Sign-in isn’t enabled for ${window.location.hostname} yet (auth/unauthorized-domain).` : e.message) })}>Sign in with Google</button>
         )}
       </div>,
     )
