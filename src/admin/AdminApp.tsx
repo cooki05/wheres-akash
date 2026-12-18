@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import { DEFAULT_CATEGORIES } from '../lib/categories'
 import { firebaseReady } from '../lib/firebase'
 import { listAll } from '../lib/store'
-import type { CalendarEvent, Category } from '../types'
+import type { Category } from '../types'
 import EventsAdmin from './EventsAdmin'
 import ProfileAdmin from './ProfileAdmin'
 import RequestsAdmin from './RequestsAdmin'
@@ -25,7 +25,7 @@ export default function AdminApp() {
   const { user, ready, isAdmin, signIn, signOut } = useAdminAuth()
   const [tab, setTab] = useState<Tab>('events')
   const [categories, setCategories] = useState<Category[]>(DEFAULT_CATEGORIES)
-  const [prefill, setPrefill] = useState<Partial<CalendarEvent> | null>(null)
+  const [openEventId, setOpenEventId] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const loadCats = () =>
@@ -75,9 +75,9 @@ export default function AdminApp() {
           </button>
         ))}
       </nav>
-      {tab === 'events' && <EventsAdmin categories={categories} prefill={prefill} onPrefillUsed={() => setPrefill(null)} />}
+      {tab === 'events' && <EventsAdmin categories={categories} openEventId={openEventId} onOpened={() => setOpenEventId(null)} />}
       {tab === 'trips' && <TripsAdmin />}
-      {tab === 'requests' && <RequestsAdmin onCreateEvent={(p) => { setPrefill(p); setTab('events') }} />}
+      {tab === 'requests' && <RequestsAdmin onEditEvent={(id) => { setOpenEventId(id); setTab('events') }} />}
       {tab === 'profile' && <ProfileAdmin />}
       {tab === 'settings' && <SettingsAdmin onCategoriesChanged={loadCats} />}
     </>,

@@ -21,7 +21,7 @@ Admin: https://wheresakash.com/admin, or the **Admin** tab once you're signed in
 - **Visitors** can only read: the profile, categories, public events, Busy Only time blocks (no details), public trips and visited cities. They can also send a hangout request.
 - **Admins** (the Google accounts listed in `firestore.rules`) can read and change everything, including private events and hangout requests.
 - The database enforces this, not just the app. Private events live in `events/`, which visitors can never read. Visitors read a cleaned copy in `publicEvents/`.
-- Hangout requests are stored as `pending`. They are never added to the calendar automatically.
+- Hangout requests are stored as `pending`. When an admin accepts one, it's added to the calendar as an all-day event that visitors only see as "Busy". Declining it again removes that event.
 
 ### Firestore collections
 
@@ -41,9 +41,9 @@ Admin: https://wheresakash.com/admin, or the **Admin** tab once you're signed in
   - **Busy only:** visitors see "Busy" at that time, with no title or details.
   - **Private:** visitors see nothing.
 - Events can be all-day, span several days, or repeat daily, weekly, monthly or yearly.
-- **Trips:** add a destination with **Find**, set dates, and choose whether it shows on the public map. Add past cities under **Visited**.
+- **Trips:** add a destination with **Find**, set dates, and choose whether it shows publicly. Every trip also appears on the Calendar as an all-day ✈️ Travel event (hidden trips show as "Busy"), so there's no need to add a separate Travel event. Add past cities under **Visited**.
 - **Profile:** update your current city, next destination, slogan and bio.
-- **Requests:** accept or decline. Use **Add to calendar…** only if you want an accepted plan on the calendar.
+- **Requests:** accept or decline. Accepting adds it to your calendar automatically (visitors see "Busy"); use **Edit calendar event** to change its time or visibility.
 - **Settings:** rename categories, change their emoji and colors, and manage sample data.
 
 ## 3. Sample data

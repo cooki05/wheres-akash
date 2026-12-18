@@ -4,6 +4,7 @@ import { DEFAULT_CATEGORIES } from './categories'
 import { firebaseReady } from './firebase'
 import { sampleEvents, sampleProfile, sampleTrips, sampleVisited } from './sampleData'
 import { fetchPublic } from './store'
+import { tripsAsEvents } from './tripEvents'
 import { toPublicEvents } from './visibility'
 
 export interface PublicData {
@@ -20,7 +21,7 @@ export interface PublicData {
 const sample: PublicData = {
   profile: sampleProfile,
   nextDestination: null,
-  events: toPublicEvents(sampleEvents),
+  events: [...toPublicEvents(sampleEvents).filter((e) => e.category !== 'travel'), ...tripsAsEvents(sampleTrips.filter((t) => t.isPublic))],
   trips: sampleTrips.filter((t) => t.isPublic),
   visited: sampleVisited,
   categories: DEFAULT_CATEGORIES,
@@ -43,7 +44,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
         setData({
           profile,
           nextDestination: nextDestination ?? null,
-          events: d.events,
+          events: [...d.events, ...tripsAsEvents(d.trips)],
           trips: d.trips,
           visited: d.visited,
           categories: d.categories.length ? d.categories : DEFAULT_CATEGORIES,

@@ -18,7 +18,7 @@ export function blankEvent(categories: Category[], preset?: Partial<CalendarEven
   return { id: '', title: '', category: categories[0]?.id ?? 'social', start: now.toISOString(), end: end.toISOString(), allDay: false, visibility: 'public', ...preset }
 }
 
-export default function EventsAdmin({ categories, prefill, onPrefillUsed }: { categories: Category[]; prefill?: Partial<CalendarEvent> | null; onPrefillUsed?: () => void }) {
+export default function EventsAdmin({ categories, openEventId, onOpened }: { categories: Category[]; openEventId?: string | null; onOpened?: () => void }) {
   const cats = categoryMap(categories)
   const [rows, setRows] = useState<Row[] | null>(null)
   const [editing, setEditing] = useState<CalendarEvent | null>(null)
@@ -27,8 +27,11 @@ export default function EventsAdmin({ categories, prefill, onPrefillUsed }: { ca
   const load = () => listAll<CalendarEvent>('events').then((r) => setRows(r.sort((a, b) => a.start.localeCompare(b.start))))
   useEffect(() => { load() }, [])
   useEffect(() => {
-    if (prefill) { setEditing(blankEvent(categories, prefill)); onPrefillUsed?.() }
-  }, [prefill]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (!openEventId || !rows) return
+    const target = rows.find((r) => r.id === openEventId)
+    if (target) setEditing(target)
+    onOpened?.()
+  }, [openEventId, rows]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const todayStr = format(new Date(), 'yyyy-MM-dd')
   const list = (rows ?? []).filter((e) => {
