@@ -134,5 +134,5 @@ gh secret set FIREBASE_SERVICE_ACCOUNT_WHERES_AKASH --repo cooki05/wheres-akash 
 
 ## 8. Costs
 
-- Firebase Hosting, Auth and Firestore: $0 at personal-site traffic on the free tier. Google Calendar sync uses Cloud Functions, which needs the pay-as-you-go (Blaze) plan; expect about $0 at this size.
+- Firebase Hosting, Auth and Firestore: $0 at personal-site traffic on the free tier. Google Calendar sync uses Cloud Functions, which needs the pay-as-you-go (Blaze) plan; expect about $0 at this size. Setup steps: [README, Google Calendar sync](../README.md#google-calendar-sync).
 - Route 53: about $0.50/month for the hosted zone, plus the yearly domain renewal.

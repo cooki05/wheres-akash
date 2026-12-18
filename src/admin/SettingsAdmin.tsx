@@ -3,6 +3,7 @@ import { DEFAULT_CATEGORIES } from '../lib/categories'
 import { sampleEvents, sampleTrips, sampleVisited } from '../lib/sampleData'
 import { listAll, removeSampleData, saveCategory, seedSampleData } from '../lib/store'
 import type { Category } from '../types'
+import GoogleCalendarAdmin from './GoogleCalendarAdmin'
 
 export default function SettingsAdmin({ onCategoriesChanged }: { onCategoriesChanged: () => void }) {
   const [cats, setCats] = useState<Category[]>(DEFAULT_CATEGORIES)
@@ -58,10 +59,7 @@ export default function SettingsAdmin({ onCategoriesChanged }: { onCategoriesCha
         <button className="btn-lime mt-3 w-full" disabled={working} onClick={saveCats}>Save categories</button>
       </section>
 
-      <section>
-        <h3 className="mb-1 font-display text-lg font-semibold">Google Calendar</h3>
-        <p className="text-sm text-muted">Sync arrives in the next update. Synced events will stay private until you choose to share them.</p>
-      </section>
+      <GoogleCalendarAdmin categories={cats} />
 
       <section>
         <h3 className="mb-1 font-display text-lg font-semibold">Sample data</h3>
